@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crossword: Sistem Saraf Otonom</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Amiri&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+      }
+      .premium-gradient {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      }
+      .crossword-grid {
+        display: grid;
+        grid-template-columns: repeat(20, 1fr);
+        gap: 2px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 2px;
+        border-radius: 8px;
+        width: fit-content;
+        margin: auto;
+      }
+      .cell {
+        width: 30px;
+        height: 30px;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        font-weight: bold;
+        text-transform: uppercase;
+      }
+      .cell.active {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        cursor: pointer;
+      }
+      .cell.focused {
+        background: rgba(45, 212, 191, 0.2);
+        border-color: #2dd4bf;
+      }
+      .cell.highlighted {
+        background: rgba(45, 212, 191, 0.1);
+      }
+      .cell .number {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        font-size: 8px;
+        color: #94a3b8;
+        pointer-events: none;
+      }
+      .cell input {
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        border: none;
+        text-align: center;
+        color: white;
+        font-size: 16px;
+        outline: none;
+        caret-color: #2dd4bf;
+      }
+      .cell.correct {
+        color: #2dd4bf;
+      }
+      @media (max-width: 640px) {
+        .cell {
+            width: 20px;
+            height: 20px;
+        }
+        .cell input {
+            font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body class="premium-gradient text-slate-200 min-h-screen flex flex-col">
+    <nav class="p-6">
+      <a href="quiz.html" class="text-teal-400 hover:text-teal-300 transition-colors flex items-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        Kembali ke Quiz
+      </a>
+    </nav>
+
+    <main class="flex-grow p-6">
+      <div class="max-w-6xl mx-auto">
+        <h1 class="text-4xl font-bold text-center mb-12">Crossword: <span class="text-teal-400">Sistem Saraf Otonom</span></h1>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <!-- Grid Column -->
+            <div class="lg:col-span-2 flex flex-col items-center">
+                <div id="grid-container" class="glass p-6 rounded-3xl border border-white/10 shadow-2xl overflow-auto w-full">
+                    <!-- Crossword grid injected by crossword.js -->
+                </div>
+                <div id="current-clue" class="mt-8 p-4 glass rounded-xl border border-teal-500/30 w-full text-center min-h-[60px] flex items-center justify-center italic text-teal-400">
+                    Pilih kotak untuk mulai mengisi
+                </div>
+            </div>
+
+            <!-- Clues Column -->
+            <div class="space-y-8">
+                <div class="glass p-6 rounded-3xl border border-white/10 h-full">
+                    <h2 class="text-2xl font-bold mb-6 text-teal-400 border-b border-white/10 pb-2">Across (Mendatar)</h2>
+                    <ul id="across-clues" class="space-y-4 text-sm text-slate-300"></ul>
+                    
+                    <h2 class="text-2xl font-bold mt-10 mb-6 text-blue-400 border-b border-white/10 pb-2">Down (Menurun)</h2>
+                    <ul id="down-clues" class="space-y-4 text-sm text-slate-300"></ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="crossword-result" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-md z-50 flex items-center justify-center p-6">
+            <div class="glass p-12 rounded-3xl border border-white/10 shadow-2xl text-center max-w-md">
+                <h3 class="text-3xl font-bold mb-4">Luar Biasa!</h3>
+                <p class="text-slate-300 mb-8">Anda telah menyelesaikan Crossword Sistem Saraf Otonom dengan sempurna.</p>
+                <div class="flex flex-col gap-4">
+                    <button onclick="location.reload()" class="px-8 py-3 bg-teal-600 hover:bg-teal-500 rounded-full font-bold transition-all shadow-lg hover:shadow-teal-500/30">Ulangi</button>
+                    <a href="index.html" class="px-8 py-3 bg-slate-800 hover:bg-slate-700 rounded-full font-bold transition-all">Kembali ke Home</a>
+                </div>
+            </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="py-12 px-6 text-center text-sm text-slate-500">
+      &copy; 2026 imambonjour | imskuy.my.id
+    </footer>
+
+    <script src="crossword.js"></script>
+  </body>
+</html>

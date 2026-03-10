@@ -1,0 +1,9 @@
+services:
+  biologay-service:
+    build: .
+    container_name: biologay
+    ports:
+      - "1414:80"
+    volumes:
+      - ./src:/usr/share/nginx/html
+    restart: always
