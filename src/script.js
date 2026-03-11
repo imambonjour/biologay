@@ -19,9 +19,9 @@ function simulate(type) {
         status.innerText = "Saraf Simpatis Aktif: Fight or Flight!";
         status.className = "mt-10 text-center text-xl font-bold text-red-500";
         
-        heart.style.animation = "heartbeat 0.3s infinite";
+        heart.style.animation = "heartbeat 0.15s infinite";
         eye.style.transform = "scale(1.5)";
-        lung.style.animation = "pulse 0.5s infinite";
+        lung.style.animation = "heartbeat 0.2s infinite";
         stomach.style.filter = "grayscale(1) opacity(0.5)";
         
         dHeart.innerText = "Berdetak Kencang";
@@ -34,7 +34,7 @@ function simulate(type) {
         
         heart.style.animation = "heartbeat 1.5s infinite";
         eye.style.transform = "scale(0.8)";
-        lung.style.animation = "pulse 3s infinite";
+        lung.style.animation = "heartbeat 3s infinite";
         stomach.style.filter = "grayscale(0) opacity(1)";
         
         dHeart.innerText = "Berdetak Melambat";
@@ -49,15 +49,12 @@ const style = document.createElement('style');
 style.innerHTML = `
 @keyframes heartbeat {
     0% { transform: scale(1); }
-    50% { transform: scale(1.2); }
+    50% { transform: scale(1.3); }
     100% { transform: scale(1); }
 }
-@keyframes pulse {
-    0% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
-    100% { transform: translateY(0); }
-}
 `;
+document.head.appendChild(style);
+
 // Initialize everything
 window.onload = () => {
     // Other initializations if any
